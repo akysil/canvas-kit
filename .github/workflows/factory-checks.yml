@@ -1,0 +1,92 @@
+# Written by the open-source factory (npm run review / verify): never part of a PR.
+name: factory-checks
+on:
+  push:
+    branches: ['factory-checks/**']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      FC_BASE: ae62b8b9409bbf2775415c565d9d894334570179
+      FC_BASE_BRANCH: "support"
+      FC_BODY: "IyMgU3VtbWFyeQoKRml4ZXM6ICM0MzI3CgpTdHlsZXMgYXQgbWF0Y2hpbmcgb2Zmc2V0cyBpbiBkaWZmZXJlbnQgc291cmNlIGZpbGVzIGNvdWxkIHJlY2VpdmUgdGhlIHNhbWUgbmFtZS4gVGhlIGV4dHJhY3Rpb24gY2FjaGUgdGhlbiBkcm9wcGVkIHRoZSBzZWNvbmQgcnVsZSwgYW5kIEVtb3Rpb24gcmV1c2VkIHRoZSBmaXJzdCBzdHlsZSBhdCBydW50aW1lLiBCb3RoIHN0eWxlcyBub3cgcmV0YWluIHRoZWlyIG93biBDU1MuCgojIyMgQXBwcm9hY2gKCkluY2x1ZGUgdGhlIG5vcm1hbGl6ZWQgcHJvamVjdC1yZWxhdGl2ZSBzb3VyY2UgcGF0aCBpbiB0aGUgZXhpc3Rpbmcgc2VlZGVkIHBvc2l0aW9uIGhhc2guIFRoaXMgZGlzdGluZ3Vpc2hlcyBmaWxlcyBldmVuIHdoZW4gdGhleSBzaGFyZSBhIENTUyBkZXN0aW5hdGlvbiBvciBjb250YWluIGlkZW50aWNhbCBkZWNsYXJhdGlvbnMsIHdoaWxlIGtlZXBpbmcgbmFtZXMgc3RhYmxlIGFjcm9zcyBjaGVja291dCBsb2NhdGlvbnMuCgojIyMgS25vd24gbGltaXRhdGlvbnMKClRoZSBzZXBhcmF0ZSBgdXRpbHMvZ2V0SGFzaC50c2AgaGVscGVyIGZvciBzdGVuY2lsIGFuZCB2YXJpYWJsZSBpZGVudGlmaWVycyBzdGlsbCB1c2VzIHRoZSBvdXRwdXQgZmlsZW5hbWUgYW5kIHBvc2l0aW9uLiBUaGF0IGJlaGF2aW9yIGlzIG91dHNpZGUgdGhpcyBmaXguCgojIyBSZWxlYXNlIENhdGVnb3J5CkluZnJhc3RydWN0dXJlCgotLS0KCiMjIENoZWNrbGlzdAoKLSBbIF0gTURYIGRvY3VtZW50YXRpb24gYWRoZXJlcyB0byBDYW52YXMgS2l0J3MgW0RvY3VtZW50YXRpb24gR3VpZGVsaW5lc10oaHR0cHM6Ly93b3JrZGF5LmdpdGh1Yi5pby9jYW52YXMta2l0Lz9wYXRoPS9kb2NzL2d1aWRlcy1kb2N1bWVudGF0aW9uLWd1aWRlbGluZXMtLWRvY3MpCi0gWyBdIExhYmVsIGByZWFkeSBmb3IgcmV2aWV3YCBoYXMgYmVlbiBhZGRlZCB0byBQUgoKTi9BOiBObyBNRFggY2hhbmdlcy4gVGhlIHJldmlldyBsYWJlbCByZXF1aXJlcyBhIG1haW50YWluZXIuCgojIyBGb3IgdGhlIFJldmlld2VyCgotIFt4XSBQUiB0aXRsZSBpcyBzaG9ydCBhbmQgZGVzY3JpcHRpdmUKLSBbeF0gUFIgc3VtbWFyeSBkZXNjcmliZXMgdGhlIGNoYW5nZSAoRml4ZXMvUmVzb2x2ZXMgbGlua2VkIGNvcnJlY3RseSkKLSBbeF0gUFIgUmVsZWFzZSBOb3RlcyBkZXNjcmliZXMgYWRkaXRpb25hbCBpbmZvcm1hdGlvbiB1c2VmdWwgdG8gY2FsbCBvdXQgaW4gYSByZWxlYXNlIG1lc3NhZ2Ugb3IgcmVtb3ZlZCBpZiBub3QgYXBwbGljYWJsZQotIFt4XSBCcmVha2luZyBDaGFuZ2VzIHByb3ZpZGVzIHVzZWZ1bCBpbmZvcm1hdGlvbiB0byB1cGdyYWRlIHRvIHRoaXMgY29kZSBvciByZW1vdmVkIGlmIG5vdCBhcHBsaWNhYmxlCgojIyBXaGVyZSBTaG91bGQgdGhlIFJldmlld2VyIFN0YXJ0PwoKU3RhcnQgd2l0aCBgZ2V0SGFzaGAgaW4gYG1vZHVsZXMvc3R5bGluZy10cmFuc2Zvcm0vbGliL3V0aWxzL2NyZWF0ZVN0eWxlT2JqZWN0Tm9kZS50c2AsIHRoZW4gcmV2aWV3IGBtb2R1bGVzL3N0eWxpbmctdHJhbnNmb3JtL3NwZWMvc3R5bGVUcmFuc2Zvcm0uc3BlYy50c2AuCgojIyBBcmVhcyBmb3IgRmVlZGJhY2s/IChvcHRpb25hbCkKCi0gW3hdIENvZGUKLSBbIF0gRG9jdW1lbnRhdGlvbgotIFt4XSBUZXN0aW5nCi0gWyBdIENvZGVtb2RzCgpOL0E6IE5vIGRvY3VtZW50YXRpb24gb3IgY29kZW1vZCBjaGFuZ2VzLgoKIyMgVGVzdGluZyBNYW51YWxseQoKUnVuIGB5YXJuIHRlc3QgbW9kdWxlcy9zdHlsaW5nLXRyYW5zZm9ybS9zcGVjL3N0eWxlVHJhbnNmb3JtLnNwZWMudHMgbW9kdWxlcy9zdHlsaW5nL3NwZWMvY3Muc3BlYy50c3hgLgoKVGhlIHJlZ3Jlc3Npb24gdHJhbnNmb3JtcyB0aHJlZSBmaWxlcyB3aXRoIG1hdGNoaW5nIHN0eWxlIG9mZnNldHMuIFZlcmlmeSB0aGF0IHRoZXkgcHJvZHVjZSB0aHJlZSBkaXN0aW5jdCBuYW1lcywgYm90aCBydWxlcyBpbiBgYS5jc3NgIGFuZCB0aGUgcmVtYWluaW5nIHJ1bGUgaW4gYGIuY3NzYC4gQmVmb3JlIHRoZSBmaXgsIGFsbCB0aHJlZSByZWNlaXZlZCBvbmUgbmFtZS4KClRvIHZlcmlmeSBydW50aW1lIGluamVjdGlvbiwgcGFzcyB0aGUgdHJhbnNmb3JtZWQgcmVkIGFuZCB0YW4gb2JqZWN0cyB0byBgY3JlYXRlU3R5bGVzKHtuYW1lLCBzdHlsZXN9KWAgYXMgc2hvd24gaW4gdGhlIGlzc3VlLiBDaGVjayB0aGF0IHRoZSByZXR1cm5lZCBjbGFzcyBuYW1lcyBkaWZmZXIgYW5kIHRoZSBzdHlsZXNoZWV0IGNvbnRhaW5zIGJvdGggY29sb3IgcnVsZXMuCgpUaGUgdGFyZ2V0ZWQgcnVuIHBhc3NlZCBhbGwgOTggdGVzdHMuCgojIyBTY3JlZW5zaG90cyBvciBHSUZzIChpZiBhcHBsaWNhYmxlKQoKTi9BOiBUaGlzIGNoYW5nZXMgYnVpbGQtdGltZSBzdHlsZSBpZGVudGl0eS4gVGhlIHJlZ3Jlc3Npb24gZXhlcmNpc2VzIHRoZSBjb2xsaXNpb24gZGlyZWN0bHku"
+      NX_DAEMON: 'false'
+    steps:
+      - name: machine
+        run: df -h / || true; nproc; free -g || true
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - name: the tree to verify
+        run: |
+          git checkout --detach HEAD^
+          git update-ref "refs/remotes/origin/$FC_BASE_BRANCH" "$FC_BASE"
+          git symbolic-ref refs/remotes/origin/HEAD "refs/remotes/origin/$FC_BASE_BRANCH"
+          echo "tree $(git rev-parse 'HEAD^{tree}') on $(git merge-base HEAD "origin/$FC_BASE_BRANCH")"
+          mkdir -p "$RUNNER_TEMP/fc/res"
+          if [ -n "$FC_BODY" ]; then echo "$FC_BODY" | base64 -d > "$RUNNER_TEMP/fc/pr-body.md"; echo "PR_BODY_FILE=$RUNNER_TEMP/fc/pr-body.md" >> "$GITHUB_ENV"; fi
+          cat > "$RUNNER_TEMP/fc/run.sh" <<'FACTORY_EOF'
+          i=$1
+          r="$RUNNER_TEMP/fc/res"
+          echo "$FC_NAME" | base64 -d > "$r/$i.name"
+          echo "$FC_CMD" | base64 -d > "$RUNNER_TEMP/fc/cmd-$i.sh"
+          echo "$ $(cat "$RUNNER_TEMP/fc/cmd-$i.sh")"
+          s=$(date +%s)
+          bash "$RUNNER_TEMP/fc/cmd-$i.sh" 2>&1 | tee "$r/$i.out"
+          c=${PIPESTATUS[0]}
+          echo "$c" > "$r/$i.code"
+          if [ "$c" -ne 0 ]; then
+            echo "::warning::$(cat "$r/$i.name") failed (exit $c); running it once more"
+            bash "$RUNNER_TEMP/fc/cmd-$i.sh" 2>&1 | tee "$r/$i.rerun.out"
+            echo "${PIPESTATUS[0]}" > "$r/$i.rerun.code"
+          fi
+          echo $(( $(date +%s) - s )) > "$r/$i.seconds"
+          exit 0
+          FACTORY_EOF
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.16.0"
+      - name: package managers
+        run: corepack enable || true
+      - name: "check 1: install"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: aW5zdGFsbA==
+          FC_CMD: eWFybiBpbnN0YWxsIC0tZnJvemVuLWxvY2tmaWxl
+        run: bash "$RUNNER_TEMP/fc/run.sh" 0
+      - name: "check 2: lint"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: bGludA==
+          FC_CMD: eWFybiBsaW50
+        run: bash "$RUNNER_TEMP/fc/run.sh" 1
+      - name: "check 3: depcheck"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: ZGVwY2hlY2s=
+          FC_CMD: eWFybiBkZXBjaGVjaw==
+        run: bash "$RUNNER_TEMP/fc/run.sh" 2
+      - name: "check 4: typecheck"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: dHlwZWNoZWNr
+          FC_CMD: eWFybiB0eXBlY2hlY2s=
+        run: bash "$RUNNER_TEMP/fc/run.sh" 3
+      - name: results
+        if: always()
+        run: |
+          df -h / || true
+          cd "$RUNNER_TEMP/fc/res" && for f in *.out; do [ -f "$f" ] && tail -c 200000 "$f" > "$f.tail" && mv "$f.tail" "$f"; done; ls -la
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factory-checks-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fc/res
+          retention-days: 7
